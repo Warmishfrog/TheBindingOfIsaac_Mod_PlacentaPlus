@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+    <name>Placenta Plus</name>
+    <directory>placenta_plus</directory>
+    <id>3769868591</id>
+    <description>
+[h1] Placenta Plus!!! - A configurable QoL improvement over the base game[/h1]
+
+[h2]What this Mod actually does?[/h2]
+[list]
+[*]Allows for the Placenta item to be fully customisable to be faster, slower, or more consistent. No more leaving the game open in the background waiting to get back up to full health.
+[*]Highly Customisable such that you can tweak heal intervals, success rates, or add a speed multiplier for when standing still. You can play with the optional rules I've added, including toggleable combat restrictions, motion requirements, or you could turn Placenta into an insane Q4 item!
+[*]Optional animated charge bar so you can visually track your heal progress in real time.
+[*][b]Has Full Mod Config Menu (MCM) Integration[/b] Tweak the healing, restriction rules, visuals, and audio settings in-game.[/list]
+---
+[h2]Configurable Options[/h2]
+
+[i]Requires [b]Mod Config Menu[/b] to access in-game settings (press 'L' or 'R3').[/i]
+
+[table]
+[tr]
+[th]Setting[/th]
+[th]Default[/th]
+[th]Description[/th]
+[/tr]
+[tr]
+[td][b]Heal Interval[/b][/td]
+[td]60 seconds[/td]
+[td]Sets how many seconds must pass between each heal attempt (1 to 120s).[/td]
+[/tr]
+[tr]
+[td][b]Success Rate[/b][/td]
+[td]50%[/td]
+[td]Percentage chance (1-100%) that the heal actually succeeds when the timer completes.[/td]
+[/tr]
+[tr]
+[td][b]Heal Amount[/b][/td]
+[td]1 (Half Heart)[/td]
+[td]Amount of health added per trigger (1 to 24 half-hearts).[/td]
+[/tr]
+[tr]
+[td][b]Fast Forward Multiplier[/b][/td]
+[td]2.0x[/td]
+[td]Heal interval multiplier applied when standing still in a clear room (1.0x = off, 2.0x = twice as fast, up to 60.0x).[/td]
+[/tr]
+[tr]
+[td][b]Require No Enemies[/b][/td]
+[td]OFF[/td]
+[td]When ON, timer only ticks down in rooms with zero active enemies. When OFF, works in combat.[/td]
+[/tr]
+[tr]
+[td][b]Require Clear Room[/b][/td]
+[td]OFF[/td]
+[td]When ON, timer only ticks down when room doors are open/cleared.[/td]
+[/tr]
+[tr]
+[td][b]Require Standing Still[/b][/td]
+[td]OFF[/td]
+[td]When ON, Isaac must remain completely stationary for the timer to tick. When OFF, you can heal while moving.[/td]
+[/tr]
+[tr]
+[td][b]Reset On Damage[/b][/td]
+[td]OFF[/td]
+[td]When ON, taking damage instantly resets your current heal timer back to zero.[/td]
+[/tr]
+[tr]
+[td][b]Show Charge Bar[/b][/td]
+[td]OFF[/td]
+[td]When ON, displays an animated visual charge bar above Isaac's head indicating heal progress.[/td]
+[/tr]
+[tr]
+[td][b]Charge Bar Offset X / Y[/b][/td]
+[td]0 / 0[/td]
+[td]Fine-tune horizontal and vertical positioning of the charge bar UI.[/td]
+[/tr]
+[tr]
+[td][b]Play Sound[/b][/td]
+[td]ON[/td]
+[td]Plays the health gulp sound effect whenever a heal successfully triggers.[/td]
+[/tr]
+[/table]
+
+---
+
+[h2]Compatibility[/h2]
+[list]
+[*]Fully compatible with [b]Repentance[/b].
+[*]Integrates seamlessly with [b]Mod Config Menu[/b] (saves your custom options across game restarts).
+[*]Vanilla Placenta behaviour remains untouched underneath, meaning random native heals can still occur as a bonus!
+[/list]
+
+---
+
+[h2]Credits and Acknowledgements[/h2]
+[list]
+[*]The visual indicator animation and sprite art for the charge bar are sourced from [url=http://steamcommunity.com/sharedfiles/filedetails/?id=3275402939]Missing Item and Character Chargebars reupload[/url], with original art/concept credited to [b]dinoorius[/b] and [b]Dec_Ww[/b].
+[/list]
+
+</description>
+    <version>1.4</version>
+    <visibility>Public</visibility>
+    <tag id="Lua"/>
+    <tag id="Items"/>
+    <tag id="Graphics"/>
+</metadata>
