@@ -18,6 +18,7 @@ mod.Config = {
     RequiresClearRoom = false,       -- True = Room must have no threats and doors open
     RequireStandingStill = false,   -- True = Player needs to be standing still
     FastForwardMultiplierInt = 20,      -- Speed multiplier when safe & stationary (10 = off, 15 = 1.5x speed, 1 = 0.1x speed)
+    FastForwardGameTimer = true, -- Default ON to keep timers fair
     ResetOnDamage = false,          -- True = Taking damage resets heal progress
     HealAmount = 1,                 -- Half-hearts to heal
 
@@ -53,9 +54,10 @@ function mod:OnPlayerUpdate(player)
     local pData = player:GetData()
     pData.placentaTimer = pData.placentaTimer or 0
 
-    -- Check if the player owns at least one Placenta or can pick up red hearts
-    if player:GetCollectibleNum(CollectibleType.COLLECTIBLE_PLACENTA) == 0 then
+    -- Reset timer and exit if the player has no Placenta OR cannot pick up red hearts
+    if player:GetCollectibleNum(CollectibleType.COLLECTIBLE_PLACENTA) == 0 or not player:CanPickRedHearts() then
         pData.placentaTimer = 0
+        pData.timerBuffer = 0
         return
     end
 
@@ -75,9 +77,23 @@ function mod:OnPlayerUpdate(player)
     local isStationary = player.Velocity:LengthSquared() < 0.1
     local isRoomSafe = room:IsClear() and room:GetAliveEnemiesCount() == 0
 
-    local multiplier = (mod.Config.FastForwardMultiplierInt or 10) / 10
+    local ffMultiplier = (mod.Config.FastForwardMultiplierInt or 10) / 10
     if isStationary and isRoomSafe then
-        increment = increment * multiplier
+        increment = increment * ffMultiplier
+    end
+
+    -- Fast forward the in-game clock if enabled during resting
+    if isStationary and isRoomSafe and mod.Config.FastForwardGameTimer and increment > 1.0 then        
+        local extraFrames = increment - 1.0
+        pData.timerBuffer = (pData.timerBuffer or 0) + extraFrames
+
+        if pData.timerBuffer >= 1.0 then
+            local framesToAdd = math.floor(pData.timerBuffer)
+            pData.timerBuffer = pData.timerBuffer - framesToAdd
+
+            local game = Game()
+            game.TimeCounter = game.TimeCounter + framesToAdd
+        end
     end
 
     pData.placentaTimer = pData.placentaTimer + increment
@@ -85,7 +101,7 @@ function mod:OnPlayerUpdate(player)
 
         -- Check if player needs health and timer complete
         if pData.placentaTimer >= targetTicks then        
-            if math.random(1, 100) <= mod.Config.SuccessChance and player:CanPickRedHearts() then               
+            if math.random(1, 100) <= mod.Config.SuccessChance then               
                     player:AddHearts(mod.Config.HealAmount)
                     local heartPos = Vector(player.Position.X, player.Position.Y - 38)
 					local heartEffect = Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.HEART, 0, heartPos, Vector(0, 0), player)
@@ -274,6 +290,15 @@ ModConfigMenu.AddTitle(category, healingSubCategory, MOD_NAME .. " Healing")
             type = ModConfigMenu.OptionType.BOOLEAN,
             display = function(v) return "Reset On Taking Damage: " .. (v and "ON" or "OFF") end,
             info = { "ON: Resets charge progress back to 0 when hit.", "OFF: Keeps charge progress when hit." }
+        },
+        {
+            key = "FastForwardGameTimer",
+            type = ModConfigMenu.OptionType.BOOLEAN,
+            display = function(v) return "Speed Up In-Game Timer: " .. (v and "ON" or "OFF") end,
+            info = { 
+                "ON: In-game clock ticks faster during fast-forward resting.", 
+                "Prevents cheesing Boss Rush or Hush time limits." 
+            }
         }
     }
 
